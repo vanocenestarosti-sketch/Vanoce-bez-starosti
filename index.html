@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vánoce bez starostí</title>
+  <link href="https://fonts.googleapis.com/css2?family=Franklin+Gothic+Demi+Cond&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Franklin Gothic Demi Cond", sans-serif;
+      background: url("Pozadí.png") no-repeat center center/cover;
+      color: #002a4e;
+      text-align: center;
+    }
+
+    header img {
+      width: 120px;
+      margin-top: 20px;
+    }
+
+    h1 {
+      font-family: 'Reindeer Christmas', cursive;
+      font-size: 3em;
+      margin: 10px 0;
+    }
+
+    h2 {
+      font-size: 1.5em;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    h3 {
+      font-size: 1.3em;
+      font-weight: normal;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background-color: #2e8b57;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      cursor: pointer;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    button svg {
+      margin-right: 10px;
+    }
+
+    .features {
+      max-width: 600px;
+      margin: 40px auto;
+      text-align: left;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 1.1em;
+    }
+
+    .feature span {
+      margin-left: 10px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .modal-content h2 {
+      text-align: center;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    .delivery-option {
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 5px 0;
+      cursor: pointer;
+    }
+
+    .delivery-option.active {
+      border-color: #2e8b57;
+      background-color: #e6f5ec;
+    }
+
+    .submit-btn {
+      background-color: #2e8b57;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1em;
+      display: block;
+      margin: 15px auto 0;
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; }
+      h2, h3 { font-size: 1.1em; }
+      button { width: 80%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="ig profilovka.png" alt="Logo Vánoce bez starostí" />
+    <h1>Vánoce bez starostí</h1>
+  </header>
+
+  <main>
+    <h2>Dovezeme vánoční stromek až k Vám domů nebo do firmy! Vy si jen užívejte vánoční atmosféru!</h2>
+    <h3>Vánoční stromek Vám přivezeme, ozdobíme a po svátcích odvezeme a ekologicky zlikvidujeme.</h3>
+
+    <button id="openForm">
+      <svg width="20" height="20" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M10 0L12.59 7H20l-6 4.5L16.59 19 10 14.5 3.41 19 6 11.5 0 7h7.41L10 0z"/></svg>
+      chci stromek
+    </button>
+
+    <div class="features">
+      <div class="feature">✅ <span>STROMEK AŽ DO OBÝVÁKU/KANCELÁŘE</span></div>
+      <div class="feature">✅ <span>RUČNĚ VYRÁBĚNÉ OZDOBY HANDICAPOVANÝMI LIDMI</span></div>
+      <div class="feature">✅ <span>ÚKLID PO SVÁTCÍCH</span></div>
+      <div class="feature">✅ <span>EKOLOGICKÁ LIKVIDACE</span></div>
+    </div>
+  </main>
+
+  <div id="formModal" class="modal">
+    <div class="modal-content">
+      <h2>Objednejte si stromek</h2>
+      <form action="https://formspree.io/f/xpwogeoe" method="POST">
+        <label>Jméno*</label>
+        <input type="text" name="jmeno" required>
+
+        <label>Adresa (kam stromek přivezeme)*</label>
+        <input type="text" name="adresa" required>
+
+        <label>Telefon*</label>
+        <input type="tel" name="telefon" required>
+
+        <label>Email*</label>
+        <input type="email" name="email" required>
+
+        <label>Velikost stromku*</label>
+        <select name="velikost" required>
+          <option value="Borovice černá (do 3,5m)">Borovice černá (do 3,5m)</option>
+          <option value="Jedle kavkazská (do 4m)">Jedle kavkazská (do 4m)</option>
+          <option value="Smrk pichlavý (do 4m)">Smrk pichlavý (do 4m)</option>
+          <option value="Smrk ztepilý (do 4m)">Smrk ztepilý (do 4m)</option>
+          <option value="Jedle obrovská (2,5-6,5m)">Jedle obrovská (2,5-6,5m)</option>
+        </select>
+
+        <label>Typ doručení*</label>
+        <div id="deliveryOptions">
+          <div class="delivery-option">Standard – doručení, odvoz/likvidace</div>
+          <div class="delivery-option">Standard+ – doručení, instalace, odvoz/likvidace</div>
+          <div class="delivery-option">Premium – doručení, instalace, ozdobení, odvoz/likvidace</div>
+          <div class="delivery-option">Jen doručení</div>
+          <div class="delivery-option">Jen eko likvidace</div>
+        </div>
+
+        <input type="hidden" name="typ_doruceni" id="selectedOption" required>
+
+        <label>Poznámka</label>
+        <textarea name="poznamka" rows="3"></textarea>
+
+        <button type="submit" class="submit-btn">Odeslat</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('formModal');
+    const openForm = document.getElementById('openForm');
+    const deliveryOptions = document.querySelectorAll('.delivery-option');
+    const selectedInput = document.getElementById('selectedOption');
+
+    openForm.onclick = () => modal.style.display = 'flex';
+    window.onclick = (e) => { if (e.target == modal) modal.style.display = 'none'; }
+
+    deliveryOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        deliveryOptions.forEach(o => o.classList.remove('active'));
+        opt.classList.add('active');
+        selectedInput.value = opt.innerText;
+      });
+    });
+  </script>
+</body>
+</html>
